@@ -721,7 +721,7 @@ function detailHtml(c,it){
   var sc=S[c],skip={code:1,title:1,titleVi:1,subject:1,revNote:1};
   var kv=sc.fields.filter(function(f){return !skip[f.k]&&it[f.k]}).map(function(f){
     return '<div class="kv'+(f.type==='textarea'?' wide':'')+'"><dt>'+esc(f.l)+'</dt><dd>'+(f.type==='date'?esc(vn(it[f.k])):esc(it[f.k]))+'</dd></div>'}).join('');
-  var h='<div class="detail">'+(kv?'<dl class="kvs">'+kv+'</dl>':'<p class="note" style="margin-top:.8rem">Chưa có thông tin chi tiết. Bấm Sửa để bổ sung.</p>');
+  var h='<div class="detail">'+(c==='drawings'&&window.parent!==window?'<div class="acts" style="margin:.2rem 0 .6rem"><button class="btn pri" data-act="dview" type="button">Xem bản vẽ</button><button class="btn" data-act="dpdf" type="button">Tải PDF</button></div>':'')+(kv?'<dl class="kvs">'+kv+'</dl>':'<p class="note" style="margin-top:.8rem">Chưa có thông tin chi tiết. Bấm Sửa để bổ sung.</p>');
   if(c==='drawings'&&it.history&&it.history.length){
     var hs=it.history.slice().reverse();
     h+='<p class="sech">Lịch sử revision</p><div class="histwrap"><table class="hist"><thead><tr><th>Loại</th><th>Rev</th><th>Ngày</th><th>Nội dung thay đổi</th><th>Cập nhật bởi</th></tr></thead><tbody>'+
@@ -783,7 +783,7 @@ function renderTree(){
         if(filtering&&!s.items.length)return;
         var sk='s:'+p.part+'|'+s.name,so=filtering||st.g[sk]===true||(cr&&s.items.some(function(x){return relEntries(x,cr).length}));
         html+='<div class="sec"><div class="sec-h"><button class="gh2" type="button" data-act="gtoggle" data-key="'+esc(sk)+'" aria-expanded="'+so+'"><span class="chev" aria-hidden="true"></span><span class="gname">'+esc(s.name)+'</span><span class="gcount">'+s.items.length+'</span></button>'+
-          (canWrite&&!filtering?'<button class="btn sm" type="button" data-act="addto" data-part="'+esc(p.part)+'" data-sec="'+esc(s.name)+'">Thêm bản vẽ</button>':'')+'</div>';
+          ''+'</div>';
         if(so)html+=s.items.length?'<ul class="list">'+s.items.map(function(it){return rowHtml('drawings',it)}).join('')+'</ul>':'<p class="note sec-empty">Chưa có bản vẽ trong đầu mục này.</p>';
         html+='</div>';
       });
@@ -1175,6 +1175,7 @@ $('#list').addEventListener('click',function(e){
   if(act==='addto')return openForm('drawings',null,null,{part:b.dataset.part,section:b.dataset.sec});
   var it=(data[c]||[]).filter(function(x){return x.id===id})[0];if(!it)return;
   if(act==='toggle'){st.open=st.open===id?null:id;st.del=null;return renderList()}
+  if(act==='dview'||act==='dpdf'){try{window.parent.postMessage({stk:1,op:act==='dview'?'view':'pdf',code:it.code,rev:it.rev},'*')}catch(e){}return}
   if(act==='edit')return openForm(c,it);
   if(act==='rev')return openForm(c,it,'rev');
   if(act==='ifc')return openForm(c,it,'ifc');
