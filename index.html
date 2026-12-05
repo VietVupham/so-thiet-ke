@@ -3,7 +3,7 @@
 <title>Sổ theo dõi thiết kế</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="theme-color" content="#EDF0F2" id="metaTheme">
-<script>(function(){var t='auto';try{t=localStorage.getItem('stk-theme')||'auto'}catch(e){}window.__theme=t;if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)})();</script>
+<script>(function(){var t='auto';try{t='auto'}catch(e){}window.__theme=t;if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)})();</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -278,7 +278,7 @@ details.hops>summary{cursor:pointer;font-size:.8125rem;font-weight:500;color:var
   .thm{width:100%}.thm button{flex:1;min-height:2.5rem}
   .rel-h select{min-width:0;width:100%}
 }
-</style>
+#btnImp,#btnExp,#btnBak,#btnRes,#thm{display:none!important}</style>
 
 <div class="wrap">
   <header class="top">
@@ -286,7 +286,7 @@ details.hops>summary{cursor:pointer;font-size:.8125rem;font-weight:500;color:var
       <div class="eyebrow">Five Star Odyssey</div>
       <h1>Sổ theo dõi thiết kế</h1>
     </div>
-    <div class="sync"><div class="thm" id="thm" role="group" aria-label="Giao diện"><button type="button" data-th="auto">Tự động</button><button type="button" data-th="light">☀ Sáng</button><button type="button" data-th="dark">☾ Tối</button></div><span class="dot" id="dot"></span><span id="syncTxt">Đang kết nối…</span></div>
+    <div class="sync"><span class="dot" id="dot"></span><span id="syncTxt">Đang kết nối…</span></div>
   </header>
 
   <section class="rel" id="rel" aria-label="Bộ bản vẽ phát hành"></section>
@@ -301,11 +301,11 @@ details.hops>summary{cursor:pointer;font-size:.8125rem;font-weight:500;color:var
     <select id="flt2" aria-label="Lọc theo bản vẽ thi công" hidden><option value="">Mọi bản vẽ</option><option value="yes">Đã có bản thi công</option><option value="no">Chưa có bản thi công</option></select>
     <div class="btns">
       <button class="btn pri" id="btnAdd" type="button" hidden>Thêm</button>
-      <button class="btn" id="btnImp" type="button" hidden>Dán từ Excel</button>
-      <button class="btn" id="btnExp" type="button" hidden>Xuất CSV</button>
-      <button class="btn" id="btnBak" type="button" hidden>Sao lưu (JSON)</button>
-      <input type="file" id="fileRes" accept=".json,application/json" hidden>
-      <button class="btn" id="btnRes" type="button" hidden>Khôi phục từ JSON</button>
+      
+      
+      
+      <span hidden><button id="btnImp" type="button" hidden></button><button id="btnExp" type="button" hidden></button><button id="btnBak" type="button" hidden></button><button id="btnRes" type="button" hidden></button></span><input type="file" id="fileRes" accept=".json,application/json" hidden>
+      
     </div>
   </div>
 
