@@ -933,7 +933,7 @@ function render(){renderRel();renderTabs();renderBar();setSync();renderList()}
 /* ---------- Bộ bản vẽ phát hành ---------- */
 var RELEASES=[
  {id:'r1208',folder:'261208 - FSO-TKTC - Cau thang, Ram doc phan ngam',date:'2026-12-08',status:'Artelia phát hành 08/12/2026',dates:[],sum:'Cầu thang và ramp dốc phần ngầm B4→L1 (23 trang): danh mục 00-000, ghi chú chung 00-101/102, chi tiết điển hình 00-103…108, cầu thang 07-101…112, ramp dốc 07-201…205. Kèm comment sheet STR Ramp/Stair/Tank.'},
- {id:'r1207',folder:'261207 - Layout kết cấu T1 (02-106) cập nhật 07/12',date:'2026-12-07',status:'Cập nhật 07/12/2026',dates:[],sum:'Mặt bằng dầm sàn tầng 1 (02-106) cập nhật 07/12, giữ Rev 03.'},
+ {id:'r1216',folder:'261216 - FSO-TKTC - Level 1 (Update)',date:'2026-12-14',status:'Cập nhật 14/12/2026 (thay layout 07/12)',dates:[],sum:'Tầng 1 cập nhật 14/12: mặt bằng dầm sàn (02-106 Rev 04: lỗ mở, dầm), thép sàn (04-117 Rev 04, 04-118…120 Rev 03), chi tiết dầm (06-109 Rev 03, 06-110 Rev 01, 06-111 Rev 02: cập nhật dầm L1.VB9.7, L1.VB10.1; bỏ chi tiết dầm L1.VB10.2). Kèm layout KT/MEP B1–B4 (261211).'},
  {id:'r1117',folder:'261117 - FSO-TKTC - Level 1 (Update)',date:'2026-11-17',status:'IBST xác nhận 18/11 · Artelia phát hành 19/11/2026',dates:[],sum:'Tầng 1 cập nhật: mặt bằng dầm sàn (02-106 Rev 03, lỗ mở, dầm), thép sàn (04-117 Rev 03, 04-118…120 Rev 02), chi tiết dầm (06-109 Rev 02, 06-111 Rev 01). Số hiệu bản vẽ đổi sang FSO-CD-ACO-…. Kèm thuyết minh tính toán sàn T1, layout KT và MEP.'},
  {id:'r1106',folder:'261106 - FSO-TKTC - Basement - Structure Update',date:'2026-11-06',status:'IBST xác nhận 06/11 · Artelia phát hành 10/11/2026',dates:[],sum:'Cập nhật dầm sàn theo KT (02-105), mặt bằng cột (03-101…104), thép sàn (04-113…116), chi tiết cột (05-101), thép dầm (06-107/108/108A). Ngày rev trên bản vẽ: 30/10/2026.'},
  {id:'r1021wt',folder:'261021 - FSO - TKTC - Watertank of B1 (Đã phát hành)',date:'2026-10-21',status:'Đã phát hành',dates:[],sum:'Chi tiết bể nước B1 (07-301), Rev 01, cập nhật mặt bằng chi tiết bể tự hoại.'},
@@ -952,6 +952,12 @@ var PATCH=[].concat(
  mk('r1106','2026-10-30','1','Cập nhật chi tiết cột.',['05-101']),
  mk('r1106','2026-10-30','2','Cập nhật chi tiết thép dầm.',['06-107','06-108','06-108A']),
  mk('r1106','2026-11-06','0','Danh mục bản vẽ đi kèm gói 261106, giữ Rev 00.',['00-000'],true),
+ mk('r1216','2026-12-14','4','Cập nhật lỗ mở, cập nhật dầm / mặt bằng dầm sàn tầng 1.',['02-106']),
+ mk('r1216','2026-12-14','4','Cập nhật thép sàn tầng 1 theo layout mới.',['04-117']),
+ mk('r1216','2026-12-14','3','Cập nhật thép sàn tầng 1 theo layout mới.',['04-118','04-119','04-120']),
+ mk('r1216','2026-12-14','3','Cập nhật chi tiết thép dầm.',['06-109']),
+ mk('r1216','2026-12-14','1','Cập nhật chi tiết thép dầm.',['06-110']),
+ mk('r1216','2026-12-14','2','Cập nhật dầm L1.VB9.7, L1.VB10.1; bỏ chi tiết dầm L1.VB10.2.',['06-111']),
  mk('r1021wt','2026-10-21','1','Cập nhật mặt bằng chi tiết bể tự hoại (bảng rev trên bản vẽ ghi 14/01/2026; ngày hiệu chỉnh 10/2026).',['07-301'])
 );
 function relOf(id){for(var i=0;i<RELEASES.length;i++)if(RELEASES[i].id===id)return RELEASES[i];return null}
