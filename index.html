@@ -454,6 +454,15 @@ details.hops>summary{cursor:pointer;font-size:.8125rem;font-weight:500;color:var
       var btn=document.createElement('button');btn.type='button';btn.id='admBtn';btn.textContent='👤 Người dùng';
       btn.style.cssText='position:fixed;left:1rem;bottom:1rem;z-index:50;font:600 .8125rem inherit;padding:.5rem .8rem;border-radius:999px;border:1px solid var(--line,#ccc);background:var(--surface,#fff);color:var(--ink,#111);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)';
       document.body.appendChild(btn);
+      var UPQ='Cập nhật Sổ theo dõi thiết kế FSO (dùng skill fso-build-app): quét ổ D tại D:\\VIET VU\\01. DOCUMENT\\01. FSO\\01. BP02, tìm thư mục bản vẽ mới hoặc đã đổi so với danh mục "Bộ bản vẽ phát hành", cập nhật link sổ trên claude.ai, app sổ thiết kế và tab Thiết kế của app VPM.';
+      var ub=document.createElement('button');ub.type='button';ub.id='updBtn';ub.textContent='🔄 Cập nhật từ ổ D';
+      ub.style.cssText='position:fixed;left:1rem;bottom:3.6rem;z-index:50;font:600 .8125rem inherit;padding:.5rem .8rem;border-radius:999px;border:1px solid var(--accent,#1B5E86);background:var(--accent,#1B5E86);color:var(--accent-ink,#fff);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)';
+      ub.addEventListener('click',function(){
+        try{navigator.clipboard&&navigator.clipboard.writeText(UPQ)}catch(e){}
+        window.open('https://claude.ai/new?q='+encodeURIComponent(UPQ),'_blank','noopener');
+        var t=document.getElementById('toast');if(t){t.textContent='Đã mở Claude với lệnh cập nhật (đã chép sẵn lệnh). Bấm Gửi, nhớ bật máy tính có ổ D và mở app Claude.';t.hidden=false;setTimeout(function(){t.hidden=true},6000)}
+      });
+      document.body.appendChild(ub);
       async function load(){var a=await sb.from('access_requests').select('email,requested_at').order('requested_at'),b=await sb.from('allowed_users').select('email,is_admin').order('email');var cq=await sb.from('app_settings').select('value').eq('key','view_code').maybeSingle();return {req:a.data||[],ok:b.data||[],code:(cq.data&&cq.data.value)||''}}
       async function badge(){var d=await load();btn.textContent='👤 Người dùng'+(d.req.length?' ('+d.req.length+' chờ duyệt)':'');btn.style.borderColor=d.req.length?'#B45309':'';btn.style.background=d.req.length?'#FBEBC8':''}
       function esc2(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
