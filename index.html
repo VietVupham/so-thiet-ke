@@ -234,6 +234,7 @@ details.hops>summary{cursor:pointer;font-size:.8125rem;font-weight:500;color:var
 .ropt .rd{font:600 .75rem var(--f-mono);flex:none}
 .ropt .rf{flex:1;font-size:.875rem;overflow-wrap:anywhere}
 .ropt .rn{flex:none;font-size:.75rem;color:var(--ink2)}
+.scanrow{display:none;align-items:center;gap:.6rem;flex-wrap:wrap;margin:0 0 .7rem}body.adm .scanrow{display:flex}.scanrow .note{margin:0}
 .rul li{display:flex;align-items:stretch}.rul li .ropt{flex:1;min-width:0}.rpdf{flex:none;display:flex;align-items:center;padding:0 .55rem;border-bottom:1px solid var(--line);font:600 .6875rem var(--f-mono);color:var(--accent,#2563eb);text-decoration:none}.rpdf:hover{background:var(--surface2)}.rul li:last-child .rpdf{border-bottom:0}
 a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}.pdfacts{display:flex;flex-wrap:wrap;gap:.5rem;margin:.2rem 0 .6rem}.hpdf{font:600 .75rem var(--f-mono);white-space:nowrap}
 .item.rhit{background:var(--warn-bg);box-shadow:inset 4px 0 0 var(--warn)}
@@ -481,6 +482,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
     try{
       var r=await sb.from('allowed_users').select('email,is_admin'),rows=r.data||[],mine=rows.filter(function(x){return String(x.email).toLowerCase()===meMail()})[0];
       if(!mine||!mine.is_admin)return;
+      document.body.classList.add('adm');
       var btn=document.createElement('button');btn.type='button';btn.id='admBtn';btn.textContent='👤 Người dùng';
       btn.style.cssText='position:fixed;left:1rem;bottom:1rem;z-index:50;font:600 .8125rem inherit;padding:.5rem .8rem;border-radius:999px;border:1px solid var(--line,#ccc);background:var(--surface,#fff);color:var(--ink,#111);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)';
       document.body.appendChild(btn);
@@ -956,6 +958,9 @@ document.addEventListener('focusin',function(e){var b=e.target.closest&&e.target
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.cgc');if(b){cgShow(b);return}cgHide()});
 window.addEventListener('scroll',cgHide,true);
 
+var SCANQ="Quét email Outlook (vu.pham@solenc.vn) từ lần cập nhật gần nhất của tab Thông tin thiết kế đến bây giờ, cập nhật các vấn đề thiết kế (collection flows) trong Sổ theo dõi thiết kế FSO https://claude.ai/artifact/47m89FFHChN2ttkyHEicvU theo đúng quy tắc của tác vụ Email brief (thêm hop kèm link email, không bịa, không ghi trùng), rồi đồng bộ flows sang app sổ thiết kế (Supabase). Báo lại đã cập nhật những gì.",SCANURL='https://claude.ai/code/session_01BY9T7NqQ53fohiMceeuJYi';
+window.stkScan=function(){try{navigator.clipboard&&navigator.clipboard.writeText(SCANQ)}catch(e){}try{toast('Đã chép lệnh quét email. Dán vào ô chat Claude vừa mở rồi bấm Gửi.')}catch(e){}return true};
+try{if(!window.STANDALONE)document.body.classList.add('adm')}catch(e){}
 function renderFlows(){
   var all=data.flows||[],q=st.q.trim().toLowerCase(),el=$('#list'),cnt=$('#count');
   if(!all.length){
@@ -968,7 +973,7 @@ function renderFlows(){
   var items=all.filter(function(it){var c=!stageOpen(it);return (!st.f||(st.f==='Đã đóng')===c)&&(!st.f3||ballOf(it)===st.f3)&&(!st.d||(it.stages||[]).some(function(s){return stageHits(s)>0}))&&(!q||hay('flows',it).indexOf(q)>=0)}).sort(S.flows.sort);
   var op=items.filter(function(x){return stageOpen(x)}),cl=items.filter(function(x){return !stageOpen(x)});
   cnt.textContent=(items.length===all.length?all.length+' vấn đề':items.length+' / '+all.length+' vấn đề')+' · '+all.filter(function(x){return stageOpen(x)}).length+' đang mở';
-  var html='<div class="ballbar"><span class="lbl">Bóng đang ở</span>'+PARTIES.map(function(p){return '<button class="bb'+(p.me?' me':'')+'" type="button" data-act="fball" data-p="'+esc(p.k)+'" aria-pressed="'+(st.f3===p.k)+'">'+esc(p.k)+' <b>'+counts[p.k]+'</b></button>'}).join('')+'</div>';
+  var html='<div class="scanrow"><a class="btn pri" href="'+SCANURL+'" target="_blank" rel="noopener" onclick="return stkScan()">📧 Quét email ngay</a><span class="note">Mở đoạn chat Claude và chép sẵn lệnh quét email, cập nhật tab này (chỉ chủ sổ thấy nút).</span></div><div class="ballbar"><span class="lbl">Bóng đang ở</span>'+PARTIES.map(function(p){return '<button class="bb'+(p.me?' me':'')+'" type="button" data-act="fball" data-p="'+esc(p.k)+'" aria-pressed="'+(st.f3===p.k)+'">'+esc(p.k)+' <b>'+counts[p.k]+'</b></button>'}).join('')+'</div>';
   if(st.d){var n=0;items.forEach(function(it){(it.stages||[]).forEach(function(s){n+=stageHits(s)})});html+='<p class="dban" role="status">Ngày '+esc(vn(st.d))+': '+n+' lần gửi email trong '+items.length+' vấn đề (tô vàng). Các giai đoạn khác được thu gọn.</p>'}
   if(op.length)html+='<h2 class="seth">Đang mở <span>'+op.length+' vấn đề, mới cập nhật ở trên</span></h2>'+op.map(issueHtml).join('');
   if(cl.length)html+='<h2 class="seth">Đã đóng <span>'+cl.length+' vấn đề</span></h2>'+cl.map(issueHtml).join('');
